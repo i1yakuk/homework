@@ -1,0 +1,59 @@
+// Header с вложенностью
+.header {
+    background-color: $primary-color;
+    padding: $spacing-md;
+    
+    .title-primary {
+        color: white;
+        margin: 0 0 $spacing-sm 0;
+        font-size: 2rem;
+        
+        @include mobile {
+            font-size: 1.5rem;
+        }
+    }
+}
+
+// Навигация с элементами и модификаторами
+.nav {
+    @include flex(space-between, center);
+    
+    &__link {
+        color: white;
+        text-decoration: none;
+        padding: $spacing-xs $spacing-sm;
+        border-radius: $border-radius;
+        
+        &:hover {
+            background-color: rgba(white, 0.2);
+        }
+        
+        &--active {
+            background-color: darken($primary-color, 15%);
+            font-weight: bold;
+        }
+    }
+}
+
+// Карточка с расширением
+%card-base {
+    border: 1px solid #ddd;
+    border-radius: $border-radius;
+    padding: $spacing-md;
+    margin: $spacing-sm 0;
+}
+
+.card {
+    @extend %card-base;
+    background-color: white;
+    
+    &__title {
+        color: $primary-color;
+        margin-top: 0;
+    }
+    
+    &__text {
+        line-height: 1.6;
+        color: lighten($text-color, 20%);
+    }
+}

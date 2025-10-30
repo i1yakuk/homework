@@ -1,0 +1,62 @@
+// Кнопки
+.btn {
+    @include button($primary-color);
+    margin: $spacing-xs;
+    
+    &--primary {
+        @include button($primary-color, 8px);
+    }
+    
+    &--secondary {
+        @include button($secondary-color);
+    }
+}
+
+// Генерация grid классов через цикл
+@for $i from 1 through 3 {
+    .col-#{$i} {
+        width: 100% / 3 * $i;
+        padding: $spacing-sm;
+        background-color: mix(white, $primary-color, $i * 20%);
+        border: 1px solid darken(mix(white, $primary-color, $i * 20%), 10%);
+        
+        @include mobile {
+            width: 100%;
+        }
+    }
+}
+
+// Генерация цветовой палитры
+$color-variants: (
+    'primary': $primary-color,
+    'primary-light': lighten($primary-color, 20%),
+    'primary-dark': darken($primary-color, 20%)
+);
+
+@each $name, $color in $color-variants {
+    .color-#{$name} {
+        background-color: $color;
+        padding: $spacing-sm;
+        margin: $spacing-xs 0;
+        color: if(lightness($color) > 50%, #000, #fff);
+        border-radius: $border-radius;
+    }
+}
+
+// Основные стили
+.grid {
+    @include flex(space-between, stretch);
+    margin: $spacing-md 0;
+    
+    @include mobile {
+        flex-direction: column;
+    }
+}
+
+.main {
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: $spacing-md;
+    background-color: $bg-color;
+    min-height: calc(100vh - 120px);
+}
